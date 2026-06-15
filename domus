@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Domus Cerámica</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0a;
+  --surface:#131313;
+  --surface2:#1a1a1a;
+  --border:#242424;
+  --gold:#c9a96e;
+  --gold2:#e8d5a3;
+  --gold-dim:#7a6035;
+  --white:#f0ece4;
+  --muted:#777;
+  --muted2:#555;
+  --red:#c0392b;
+  --green:#27ae60;
+  --font-d:'Cormorant Garamond',serif;
+  --font-b:'Inter',sans-serif;
+  --radius:2px;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:var(--font-b);font-size:14px;line-height:1.7;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+button{cursor:pointer;font-family:var(--font-b)}
+input,textarea,select{font-family:var(--font-b)}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--gold-dim);border-radius:3px}
+
+/* ══════════════════════════════════════
+   NAV
+══════════════════════════════════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.9rem 4vw;
+  background:rgba(10,10,10,.92);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{display:flex;align-items:center;gap:.8rem;text-decoration:none}
+.nav-logo-img{width:38px;height:38px;object-fit:contain}
+.nav-logo-text{font-family:var(--font-d);font-size:1.15rem;letter-spacing:.18em;color:var(--gold);line-height:1.1}
+.nav-logo-sub{font-size:.55rem;letter-spacing:.35em;text-transform:uppercase;color:var(--muted);display:block}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--gold)}
+.nav-right{display:flex;gap:1rem;align-items:center}
+.btn-nav{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;padding:.45rem 1.2rem;border:none;cursor:pointer;transition:all .2s}
+.btn-admin{background:transparent;border:1px solid var(--border);color:var(--muted)}
+.btn-admin:hover{border-color:var(--gold);color:var(--gold)}
+.btn-wsp{background:var(--gold);color:var(--bg);font-weight:500}
+.btn-wsp:hover{background:var(--gold2)}
+
+/* ══════════════════════════════════════
+   HERO
+══════════════════════════════════════ */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+  padding:8rem 4vw 4rem;
+  position:relative;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 60% 40%,rgba(201,169,110,.06) 0%,transparent 70%),
+    repeating-linear-gradient(0deg,transparent,transparent 59px,rgba(255,255,255,.02) 60px),
+    repeating-linear-gradient(90deg,transparent,transparent 59px,rgba(255,255,255,.02) 60px);
+}
+.hero-content{position:relative;z-index:1;max-width:700px}
+.hero-eyebrow{font-size:.65rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);margin-bottom:1.4rem}
+.hero h1{font-family:var(--font-d);font-size:clamp(3rem,8vw,6.5rem);font-weight:300;line-height:.95;margin-bottom:1.8rem}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero-sub{font-size:.85rem;color:var(--muted);max-width:44ch;margin-bottom:2.5rem;font-weight:300;line-height:2}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{
+  display:inline-block;padding:.8rem 2rem;background:var(--gold);color:var(--bg);
+  text-decoration:none;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
+  font-weight:500;border:none;transition:all .25s;
+}
+.btn-primary:hover{background:var(--gold2);transform:translateY(-1px)}
+.btn-ghost{
+  display:inline-block;padding:.8rem 2rem;border:1px solid var(--border);color:var(--white);
+  text-decoration:none;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
+  font-weight:400;transition:all .25s;background:transparent;
+}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.hero-stats{
+  position:absolute;right:4vw;bottom:4rem;z-index:1;
+  display:flex;gap:3rem;
+}
+.stat-item{text-align:right}
+.stat-num{font-family:var(--font-d);font-size:2.8rem;font-weight:300;color:var(--gold);line-height:1}
+.stat-label{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:.3rem}
+
+/* ══════════════════════════════════════
+   SECTION BASE
+══════════════════════════════════════ */
+.section{padding:5rem 4vw}
+.section-label{font-size:.62rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:.8rem}
+.section-title{font-family:var(--font-d);font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:300;line-height:1.15;margin-bottom:1rem}
+.divider{width:36px;height:1px;background:var(--gold);margin-bottom:2.5rem}
+
+/* ══════════════════════════════════════
+   CARRUSEL PRODUCTOS
+══════════════════════════════════════ */
+.products-section{background:var(--surface)}
+.carousel-filters{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:2rem}
+.filter-btn{
+  font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;
+  padding:.4rem 1.1rem;border:1px solid var(--border);background:transparent;
+  color:var(--muted);transition:all .2s;
+}
+.filter-btn.active,.filter-btn:hover{border-color:var(--gold);color:var(--gold);background:rgba(201,169,110,.05)}
+.carousel-wrap{position:relative}
+.carousel-track-outer{overflow:hidden}
+.carousel-track{
+  display:flex;gap:1.5px;transition:transform .45s cubic-bezier(.4,0,.2,1);
+}
+.product-card{
+  flex:0 0 calc(25% - 1.2px);min-width:220px;
+  background:var(--bg);padding:1.6rem;position:relative;
+  transition:background .25s;
+}
+.product-card:hover{background:#111}
+.product-card::after{
+  content:'';position:absolute;bottom:0;left:0;
+  width:0;height:1px;background:var(--gold);transition:width .35s;
+}
+.product-card:hover::after{width:100%}
+.product-badge{
+  position:absolute;top:1rem;left:1rem;
+  background:var(--gold);color:var(--bg);
+  font-size:.58rem;letter-spacing:.1em;padding:.2rem .5rem;font-weight:600;
+}
+.product-img-box{
+  width:100%;aspect-ratio:4/3;
+  background:linear-gradient(135deg,#1c1c1c,#252525);
+  margin-bottom:1.2rem;overflow:hidden;position:relative;
+  display:flex;align-items:center;justify-content:center;
+}
+.product-img-box canvas{position:absolute;inset:0;width:100%;height:100%}
+.product-img-placeholder{font-size:2.5rem;opacity:.3}
+.product-name{font-family:var(--font-d);font-size:1rem;font-weight:400;margin-bottom:.25rem;line-height:1.3}
+.product-ref{font-size:.62rem;color:var(--muted2);letter-spacing:.08em;margin-bottom:.3rem}
+.product-size{font-size:.68rem;color:var(--muted);margin-bottom:.3rem}
+.product-type-tag{
+  display:inline-block;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:.15rem .5rem;border:1px solid var(--border);color:var(--muted2);margin-bottom:.7rem;
+}
+.product-avail{font-size:.65rem;color:var(--muted);margin-bottom:.5rem}
+.product-price-m2{font-size:.8rem;color:var(--muted);margin-bottom:.2rem}
+.product-price{font-size:1.1rem;color:var(--gold);font-weight:500;margin-bottom:.8rem}
+.product-price-before{font-size:.72rem;color:var(--muted2);text-decoration:line-through;margin-bottom:.1rem}
+.btn-add{
+  width:100%;padding:.55rem;background:transparent;border:1px solid var(--border);
+  color:var(--white);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;
+  transition:all .2s;
+}
+.btn-add:hover{background:var(--gold);border-color:var(--gold);color:var(--bg)}
+.carousel-nav{
+  display:flex;justify-content:center;gap:.8rem;margin-top:1.5rem;align-items:center;
+}
+.carousel-arrow{
+  width:40px;height:40px;border:1px solid var(--border);background:transparent;
+  color:var(--muted);font-size:1.1rem;transition:all .2s;display:flex;align-items:center;justify-content:center;
+}
+.carousel-arrow:hover{border-color:var(--gold);color:var(--gold)}
+.carousel-dots{display:flex;gap:.5rem}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--border);transition:all .3s;border:none;padding:0}
+.dot.active{background:var(--gold);width:18px;border-radius:3px}
+
+/* ══════════════════════════════════════
+   VISUALIZADOR
+══════════════════════════════════════ */
+.visualizer-section{background:var(--bg)}
+.visualizer-wrap{display:grid;grid-template-columns:1fr 360px;gap:2rem;margin-top:2rem}
+.visualizer-canvas-box{
+  position:relative;background:var(--surface);border:1px solid var(--border);
+  aspect-ratio:16/10;overflow:hidden;min-height:350px;
+}
+#roomCanvas{width:100%;height:100%;display:block}
+.room-selector{
+  display:flex;gap:.5rem;position:absolute;top:1rem;left:1rem;z-index:2;
+}
+.room-btn{
+  font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:.3rem .8rem;border:1px solid rgba(255,255,255,.15);
+  background:rgba(10,10,10,.7);color:var(--muted);transition:all .2s;
+}
+.room-btn.active,.room-btn:hover{border-color:var(--gold);color:var(--gold);background:rgba(10,10,10,.9)}
+.visualizer-panel{display:flex;flex-direction:column;gap:1.2rem}
+.panel-block{background:var(--surface);border:1px solid var(--border);padding:1.2rem}
+.panel-title{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:.8rem}
+.tile-picker{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.tile-option{
+  aspect-ratio:1;border:2px solid transparent;cursor:pointer;
+  transition:border-color .2s;position:relative;overflow:hidden;
+}
+.tile-option.selected{border-color:var(--gold)}
+.tile-option canvas{width:100%;height:100%;display:block}
+.tile-name{font-size:.6rem;color:var(--muted);margin-top:.3rem;text-align:center;line-height:1.2}
+.panel-block label{font-size:.68rem;color:var(--muted);display:block;margin-bottom:.4rem}
+.panel-select{
+  width:100%;background:var(--surface2);border:1px solid var(--border);
+  color:var(--white);padding:.5rem .7rem;font-size:.72rem;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23777'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right .7rem center;padding-right:2rem;
+}
+.viz-legend{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:.5rem}
+.viz-legend-item{display:flex;align-items:center;gap:.4rem;font-size:.62rem;color:var(--muted)}
+.viz-legend-dot{width:10px;height:10px;border:1px solid var(--border)}
+
+/* ══════════════════════════════════════
+   SEDES
+══════════════════════════════════════ */
+.sedes-section{background:var(--surface)}
+.sedes-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5px;margin-top:2.5rem}
+.sede-card{background:var(--bg);padding:2.5rem;position:relative;overflow:hidden}
+.sede-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--gold),transparent);
+}
+.sede-name{font-family:var(--font-d);font-size:1.6rem;font-weight:300;margin-bottom:.3rem;color:var(--gold)}
+.sede-subtitle{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:1.5rem}
+.sede-info{display:flex;flex-direction:column;gap:.7rem;margin-bottom:1.5rem}
+.sede-row{display:flex;gap:.8rem;align-items:flex-start}
+.sede-icon{color:var(--gold-dim);font-size:.9rem;margin-top:.1rem;flex-shrink:0}
+.sede-text{font-size:.8rem;color:var(--muted);line-height:1.6}
+.sede-text strong{color:var(--white);font-weight:400}
+.sede-actions{display:flex;gap:.6rem;flex-wrap:wrap}
+.btn-sede{
+  font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:.5rem 1.2rem;border:1px solid var(--border);color:var(--muted);
+  background:transparent;transition:all .2s;text-decoration:none;display:inline-block;
+}
+.btn-sede:hover{border-color:var(--gold);color:var(--gold)}
+.btn-sede.wsp{background:rgba(37,211,102,.08);border-color:rgba(37,211,102,.3);color:#25d366}
+.btn-sede.wsp:hover{background:rgba(37,211,102,.15)}
+
+/* ══════════════════════════════════════
+   ADMIN PANEL
+══════════════════════════════════════ */
+#admin-panel{display:none}
+.admin-section{background:var(--surface);padding:2rem 4vw;border-top:1px solid var(--border)}
+.admin-login-box{max-width:380px;margin:0 auto;padding:2.5rem;background:var(--bg);border:1px solid var(--border)}
+.admin-tabs{display:flex;border-bottom:1px solid var(--border);margin-bottom:1.5rem;gap:0}
+.admin-tab{
+  font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;
+  padding:.7rem 1.4rem;background:transparent;border:none;color:var(--muted);
+  border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .2s;
+}
+.admin-tab.active{color:var(--gold);border-bottom-color:var(--gold)}
+.admin-tab:hover{color:var(--white)}
+.admin-content{display:none}
+.admin-content.active{display:block}
+.form-group{margin-bottom:1rem}
+.form-group label{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:.4rem}
+.form-input{
+  width:100%;background:var(--surface2);border:1px solid var(--border);
+  color:var(--white);padding:.55rem .75rem;font-size:.8rem;transition:border-color .2s;
+}
+.form-input:focus{outline:none;border-color:var(--gold)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-select{
+  width:100%;background:var(--surface2);border:1px solid var(--border);
+  color:var(--white);padding:.55rem .75rem;font-size:.8rem;appearance:none;
+}
+.admin-table{width:100%;border-collapse:collapse;font-size:.78rem}
+.admin-table th{
+  text-align:left;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);padding:.6rem .8rem;border-bottom:1px solid var(--border);font-weight:400;
+}
+.admin-table td{padding:.65rem .8rem;border-bottom:1px solid rgba(36,36,36,.6);vertical-align:middle}
+.admin-table tr:hover td{background:rgba(255,255,255,.02)}
+.tag-piso{background:rgba(201,169,110,.12);color:var(--gold);font-size:.58rem;letter-spacing:.08em;padding:.15rem .5rem;text-transform:uppercase}
+.tag-pared{background:rgba(100,150,255,.1);color:#8ab4f8;font-size:.58rem;letter-spacing:.08em;padding:.15rem .5rem;text-transform:uppercase}
+.btn-sm{
+  font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;
+  padding:.3rem .7rem;border:1px solid var(--border);background:transparent;color:var(--muted);
+  transition:all .18s;
+}
+.btn-sm:hover{border-color:var(--gold);color:var(--gold)}
+.btn-sm.del:hover{border-color:var(--red);color:var(--red)}
+.btn-save{
+  background:var(--gold);color:var(--bg);border:none;
+  font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;
+  padding:.65rem 1.8rem;font-weight:500;transition:all .2s;margin-top:.5rem;
+}
+.btn-save:hover{background:var(--gold2)}
+.alert{padding:.6rem 1rem;font-size:.75rem;margin-bottom:1rem;border-left:3px solid}
+.alert-success{background:rgba(39,174,96,.08);border-color:var(--green);color:var(--green)}
+.alert-error{background:rgba(192,57,43,.08);border-color:var(--red);color:var(--red)}
+.admin-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem}
+.admin-header h3{font-family:var(--font-d);font-size:1.4rem;font-weight:300;color:var(--white)}
+
+/* ══════════════════════════════════════
+   FOOTER
+══════════════════════════════════════ */
+footer{border-top:1px solid var(--border);padding:2rem 4vw;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.footer-logo{font-family:var(--font-d);font-size:1rem;color:var(--gold);letter-spacing:.2em}
+footer p{font-size:.68rem;color:var(--muted)}
+.footer-links{display:flex;gap:1.5rem;list-style:none}
+.footer-links a{font-size:.65rem;color:var(--muted);text-decoration:none;letter-spacing:.1em;transition:color .2s}
+.footer-links a:hover{color:var(--gold)}
+
+/* ══════════════════════════════════════
+   TOAST
+══════════════════════════════════════ */
+.toast{
+  position:fixed;bottom:2rem;right:2rem;z-index:9999;
+  background:var(--surface2);border:1px solid var(--gold);color:var(--white);
+  padding:.7rem 1.4rem;font-size:.75rem;letter-spacing:.05em;
+  transform:translateY(3rem);opacity:0;transition:all .3s;pointer-events:none;
+}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* ══════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════ */
+@media(max-width:900px){
+  .nav-links{display:none}
+  .visualizer-wrap{grid-template-columns:1fr}
+  .sedes-grid{grid-template-columns:1fr}
+  .product-card{flex:0 0 calc(50% - 1px)}
+  .hero-stats{position:static;margin-top:2rem;justify-content:flex-start}
+}
+@media(max-width:540px){
+  .product-card{flex:0 0 calc(100%)}
+  .form-row{grid-template-columns:1fr}
+  .hero h1{font-size:2.8rem}
+}
+
+/* ── ANIM ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.hero-content>*{animation:fadeUp .8s ease both}
+.hero-eyebrow{animation-delay:.05s}
+.hero h1{animation-delay:.12s}
+.hero-sub{animation-delay:.2s}
+.hero-actions{animation-delay:.28s}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <!-- Logo DC en SVG basado en la imagen -->
+    <svg width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="38" height="38" fill="#0a0a0a"/>
+      <text x="4" y="26" font-family="Cormorant Garamond,serif" font-size="22" font-weight="600" fill="#c9a96e">DC</text>
+    </svg>
+    <span class="nav-logo-text">DOMUS<span class="nav-logo-sub">Cerámica</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#productos">Productos</a></li>
+    <li><a href="#visualizador">Visualizador</a></li>
+    <li><a href="#sedes">Sedes</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="btn-nav btn-admin" onclick="toggleAdmin()">⚙ Admin</button>
+    <a href="https://wa.me/57300000000" target="_blank" class="btn-nav btn-wsp">WhatsApp</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Cerámica de alta gama · Colombia</p>
+    <h1>Superficies que <em>definen</em> espacios</h1>
+    <p class="hero-sub">Cerámicas para piso y pared con la calidad que tu proyecto merece. Dos sedes en Bogotá, asesoría personalizada y entrega garantizada.</p>
+    <div class="hero-actions">
+      <a href="#productos" class="btn-primary">Ver catálogo</a>
+      <a href="#visualizador" class="btn-ghost">Visualizar en mi espacio</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">+200</div>
+      <div class="stat-label">Referencias</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">2</div>
+      <div class="stat-label">Sedes</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">15+</div>
+      <div class="stat-label">Años</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTOS -->
+<section class="section products-section" id="productos">
+  <p class="section-label">Catálogo</p>
+  <h2 class="section-title">Nuestra colección</h2>
+  <div class="divider"></div>
+  <div class="carousel-filters">
+    <button class="filter-btn active" data-filter="all">Todos</button>
+    <button class="filter-btn" data-filter="piso">Piso</button>
+    <button class="filter-btn" data-filter="pared">Pared</button>
+    <button class="filter-btn" data-filter="oferta">Ofertas</button>
+  </div>
+  <div class="carousel-wrap">
+    <div class="carousel-track-outer">
+      <div class="carousel-track" id="carouselTrack"></div>
+    </div>
+    <div class="carousel-nav">
+      <button class="carousel-arrow" id="prevBtn">&#8592;</button>
+      <div class="carousel-dots" id="carouselDots"></div>
+      <button class="carousel-arrow" id="nextBtn">&#8594;</button>
+    </div>
+  </div>
+</section>
+
+<!-- VISUALIZADOR -->
+<section class="section visualizer-section" id="visualizador">
+  <p class="section-label">Herramienta interactiva</p>
+  <h2 class="section-title">Visualiza tu espacio</h2>
+  <div class="divider"></div>
+  <p style="font-size:.82rem;color:var(--muted);margin-bottom:1.5rem;max-width:55ch">Elige un ambiente y selecciona una cerámica diferente para el piso y para la pared. El resultado es una simulación realista de cómo quedaría tu espacio.</p>
+  <div class="visualizer-wrap">
+    <div class="visualizer-canvas-box">
+      <div class="room-selector">
+        <button class="room-btn active" data-room="sala">Sala</button>
+        <button class="room-btn" data-room="bano">Baño</button>
+        <button class="room-btn" data-room="cocina">Cocina</button>
+        <button class="room-btn" data-room="cuarto">Cuarto</button>
+        <button class="room-btn" data-room="lavado">Zona de lavado</button>
+      </div>
+      <canvas id="roomCanvas"></canvas>
+    </div>
+    <div class="visualizer-panel">
+      <div class="panel-block">
+        <p class="panel-title">🔲 Cerámica de Piso</p>
+        <div class="tile-picker" id="floorPicker"></div>
+      </div>
+      <div class="panel-block">
+        <p class="panel-title">🟫 Cerámica de Pared</p>
+        <div class="tile-picker" id="wallPicker"></div>
+      </div>
+      <div class="panel-block">
+        <p class="panel-title">Formato de cerámica</p>
+        <label>Piso</label>
+        <select class="panel-select" id="floorFormat" onchange="renderRoom()">
+          <option value="30x30">30×30 cm</option>
+          <option value="40x40">40×40 cm</option>
+          <option value="60x60" selected>60×60 cm</option>
+          <option value="90x90">90×90 cm</option>
+        </select>
+        <label style="margin-top:.7rem">Pared</label>
+        <select class="panel-select" id="wallFormat" onchange="renderRoom()">
+          <option value="30x60" selected>30×60 cm</option>
+          <option value="25x50">25×50 cm</option>
+          <option value="20x60">20×60 cm</option>
+          <option value="60x120">60×120 cm</option>
+        </select>
+      </div>
+      <div class="panel-block">
+        <p class="panel-title">Referencia seleccionada</p>
+        <div id="selectedInfo" style="font-size:.75rem;color:var(--muted);line-height:1.8">
+          Selecciona una cerámica en los paneles de arriba.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEDES -->
+<section class="section sedes-section" id="sedes">
+  <p class="section-label">Dónde encontrarnos</p>
+  <h2 class="section-title">Nuestras sedes</h2>
+  <div class="divider"></div>
+  <div class="sedes-grid" id="sedesGrid">
+    <!-- generado por JS -->
+  </div>
+</section>
+
+<!-- CONTACTO MINI -->
+<section class="section" id="contacto" style="background:var(--bg);text-align:center">
+  <p class="section-label">¿Tienes dudas?</p>
+  <h2 class="section-title" style="margin:0 auto 1rem;max-width:18ch">Escríbenos y te asesoramos</h2>
+  <p style="font-size:.82rem;color:var(--muted);margin-bottom:2rem;max-width:40ch;margin-left:auto;margin-right:auto">Respuesta garantizada en menos de 24 horas. Cotizaciones sin costo.</p>
+  <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+    <a href="https://wa.me/57300000000" target="_blank" class="btn-primary">WhatsApp</a>
+    <a href="mailto:contacto@domusceramic.com" class="btn-ghost">Correo electrónico</a>
+  </div>
+</section>
+
+<!-- ADMIN PANEL -->
+<div id="admin-panel">
+  <div class="admin-section" id="admin-login-section">
+    <div class="admin-login-box">
+      <p class="section-label">Área restringida</p>
+      <h3 class="section-title" style="font-size:1.4rem;margin-bottom:1.5rem">Acceso Administrador</h3>
+      <div class="form-group">
+        <label>Usuario</label>
+        <input type="text" class="form-input" id="adminUser" placeholder="admin"/>
+      </div>
+      <div class="form-group">
+        <label>Contraseña</label>
+        <input type="password" class="form-input" id="adminPass" placeholder="••••••"/>
+      </div>
+      <div id="loginAlert"></div>
+      <button class="btn-save" style="width:100%;margin-top:.5rem" onclick="adminLogin()">Ingresar</button>
+    </div>
+  </div>
+  <div class="admin-section" id="admin-main-section" style="display:none">
+    <div class="admin-header">
+      <h3>Panel de administración</h3>
+      <button class="btn-sm" onclick="adminLogout()">Cerrar sesión</button>
+    </div>
+    <div class="admin-tabs">
+      <button class="admin-tab active" data-tab="productos">Productos</button>
+      <button class="admin-tab" data-tab="sedes">Sedes</button>
+      <button class="admin-tab" data-tab="nuevo">+ Agregar producto</button>
+    </div>
+    <!-- TAB PRODUCTOS -->
+    <div class="admin-content active" id="tab-productos">
+      <div id="adminTableWrap"></div>
+    </div>
+    <!-- TAB SEDES -->
+    <div class="admin-content" id="tab-sedes">
+      <div id="adminSedesWrap"></div>
+    </div>
+    <!-- TAB NUEVO -->
+    <div class="admin-content" id="tab-nuevo">
+      <div style="max-width:600px">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nombre del producto</label>
+            <input type="text" class="form-input" id="np-name" placeholder="Ej: PARED SAN PABLO GRIS"/>
+          </div>
+          <div class="form-group">
+            <label>Referencia</label>
+            <input type="text" class="form-input" id="np-ref" placeholder="Ej: EPSPAJC16CI"/>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Código</label>
+            <input type="text" class="form-input" id="np-code" placeholder="29440"/>
+          </div>
+          <div class="form-group">
+            <label>Tipo</label>
+            <select class="form-select form-input" id="np-type">
+              <option value="pared">Pared</option>
+              <option value="piso">Piso</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Medida</label>
+            <input type="text" class="form-input" id="np-size" placeholder="31×60 cm"/>
+          </div>
+          <div class="form-group">
+            <label>Disponibilidad</label>
+            <input type="text" class="form-input" id="np-avail" placeholder="480 MT2"/>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Precio m² (COP)</label>
+            <input type="number" class="form-input" id="np-price-m2" placeholder="35700"/>
+          </div>
+          <div class="form-group">
+            <label>Precio caja (COP)</label>
+            <input type="number" class="form-input" id="np-price-cja" placeholder="66402"/>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Precio anterior caja (COP)</label>
+            <input type="number" class="form-input" id="np-price-before" placeholder="68105"/>
+          </div>
+          <div class="form-group">
+            <label>Descuento (%)</label>
+            <input type="number" class="form-input" id="np-discount" placeholder="2.5" step="0.1"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Color principal (para preview)</label>
+          <input type="color" class="form-input" id="np-color" value="#c8b8a0" style="height:38px;padding:.2rem"/>
+        </div>
+        <div class="form-group">
+          <label>Foto del producto (opcional)</label>
+          <input type="file" class="form-input" id="np-photo" accept="image/*" style="padding:.4rem"/>
+          <div id="np-photo-preview" style="margin-top:.6rem;display:none"><img id="np-photo-img" style="width:100px;height:80px;object-fit:cover;border:1px solid var(--border)"/></div>
+        </div>
+        <div id="addAlert"></div>
+        <button class="btn-save" onclick="addProduct()">Agregar producto</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">DOMUS · CERÁMICA</span>
+  <ul class="footer-links">
+    <li><a href="#">Instagram</a></li>
+    <li><a href="#">Facebook</a></li>
+    <li><a href="#">WhatsApp</a></li>
+  </ul>
+  <p>© 2025 Domus Cerámica. Todos los derechos reservados.</p>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* ══════════════════════════════════════
+   DATA
+══════════════════════════════════════ */
+let products = [
+  {id:1,name:'Pared San Pablo Gris',ref:'EPSPAJC16CI',code:'29440',type:'pared',size:'31×60 cm',avail:'480 MT2',priceM2:35700,priceCja:66402,priceBefore:68105,discount:2.5,color:'#9a9a9a'},
+  {id:2,name:'Pared San Pedro Beige',ref:'EPSTEJC16CE',code:'29317',type:'pared',size:'31×60 cm',avail:'725 MT2',priceM2:35700,priceCja:66402,priceBefore:68105,discount:2.5,color:'#d4c5a9'},
+  {id:3,name:'Cenefa Té Dorada',ref:'EX-GL-036-HL-1',code:'28670',type:'pared',size:'30×60 cm',avail:'12 UND',priceM2:null,priceCja:32900,priceBefore:null,discount:null,color:'#c9a96e'},
+  {id:4,name:'Cenefa Baño Flores Vintage',ref:'ZED BLACK DÉCOR-1',code:'26494',type:'pared',size:'30×60 cm',avail:'320 UND',priceM2:null,priceCja:32900,priceBefore:null,discount:null,color:'#b0b8c0'},
+  {id:5,name:'Piemonte Grafito',ref:'PIEGRAF3160',code:'30012',type:'piso',size:'31×60 cm',avail:'600 MT2',priceM2:42000,priceCja:78120,priceBefore:85000,discount:2.5,color:'#4a4a4a'},
+  {id:6,name:'Mármol Calacatta',ref:'CALCWH6060',code:'31055',type:'piso',size:'60×60 cm',avail:'380 MT2',priceM2:68000,priceCja:126480,priceBefore:null,discount:null,color:'#e8e4e0'},
+  {id:7,name:'Murcia Beige',ref:'MURBEIG3160',code:'27831',type:'pared',size:'31×60 cm',avail:'290 MT2',priceM2:31500,priceCja:58590,priceBefore:65000,discount:2.5,color:'#c8b090'},
+  {id:8,name:'Ónix Negro Pulido',ref:'ONIXNP6060',code:'32001',type:'piso',size:'60×60 cm',avail:'150 MT2',priceM2:95000,priceCja:176700,priceBefore:null,discount:null,color:'#1a1a2e'},
+];
+
+let sedes = [
+  {id:1,name:'Ferretería Ángel',subtitle:'Sede Norte',address:'Cra. 15 #85-32, Bogotá',schedule:'Lun–Sáb 7:00am–6:00pm · Dom 9:00am–2:00pm',phone:'+57 310 000 0001',whatsapp:'57310000001',email:'angel@domusceramic.com',maps:'https://maps.google.com'},
+  {id:2,name:'Ferretería El Martillo',subtitle:'Sede Sur',address:'Cl. 68 Sur #50-10, Bogotá',schedule:'Lun–Sáb 7:00am–6:00pm · Dom 9:00am–2:00pm',phone:'+57 310 000 0002',whatsapp:'57310000002',email:'martillo@domusceramic.com',maps:'https://maps.google.com'},
+];
+
+let nextId = 9;
+let currentFilter = 'all';
+let carouselIndex = 0;
+let selectedFloor = 0;
+let selectedWall = 2;
+let currentRoom = 'sala';
+let adminLoggedIn = false;
+
+/* ══════════════════════════════════════
+   HELPERS
+══════════════════════════════════════ */
+const fmt = n => n ? '$ '+n.toLocaleString('es-CO') : '—';
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+/* ══════════════════════════════════════
+   TILE CANVAS RENDERER
+══════════════════════════════════════ */
+function drawTile(canvas, color, type='square'){
+  const ctx=canvas.getContext('2d');
+  const w=canvas.width, h=canvas.height;
+  ctx.clearRect(0,0,w,h);
+  // base color
+  ctx.fillStyle=color;
+  ctx.fillRect(0,0,w,h);
+  // slight texture
+  for(let i=0;i<80;i++){
+    ctx.fillStyle=`rgba(${Math.random()>0.5?255:0},${Math.random()>0.5?255:0},${Math.random()>0.5?255:0},${Math.random()*.04})`;
+    const x=Math.random()*w, y=Math.random()*h, r=Math.random()*6+1;
+    ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+  }
+  // grout lines
+  ctx.strokeStyle='rgba(0,0,0,0.25)';ctx.lineWidth=1;
+  if(type==='rect'){
+    // horizontal joints
+    for(let y=h/2;y<h;y+=h/2){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
+    ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(w,0);ctx.stroke();
+    ctx.beginPath();ctx.rect(0,0,w,h);ctx.stroke();
+  } else {
+    ctx.beginPath();ctx.rect(0,0,w,h);ctx.stroke();
+  }
+}
+
+/* ══════════════════════════════════════
+   CAROUSEL
+══════════════════════════════════════ */
+function getVisibleCount(){return window.innerWidth<540?1:window.innerWidth<900?2:4}
+
+function filteredProducts(){
+  if(currentFilter==='all')return products;
+  if(currentFilter==='oferta')return products.filter(p=>p.discount);
+  return products.filter(p=>p.type===currentFilter);
+}
+
+function buildCarousel(){
+  const track=document.getElementById('carouselTrack');
+  const dots=document.getElementById('carouselDots');
+  const fp=filteredProducts();
+  track.innerHTML='';dots.innerHTML='';
+  carouselIndex=0;
+
+  fp.forEach((p,i)=>{
+    const card=document.createElement('div');
+    card.className='product-card';
+    const imgContent=p.photoUrl
+      ?`<img src="${p.photoUrl}" style="width:100%;height:150px;object-fit:cover;display:block"/>`
+      :`<canvas width="200" height="150"></canvas>`;
+    card.innerHTML=`
+      ${p.discount?`<div class="product-badge">${p.discount}%</div>`:''}
+      <div class="product-img-box">${imgContent}</div>
+      <div class="${p.type==='piso'?'tag-piso':'tag-pared'} product-type-tag">${p.type==='piso'?'Piso':'Pared'}</div>
+      <div class="product-name">${p.name}</div>
+      <div class="product-ref">REF: ${p.ref} · Cód: ${p.code}</div>
+      <div class="product-size">${p.size}</div>
+      <div class="product-avail">Disponibilidad: ${p.avail}</div>
+      ${p.priceBefore?`<div class="product-price-before">Antes: ${fmt(p.priceBefore)} CJA</div>`:''}
+      ${p.priceM2?`<div class="product-price-m2">${fmt(p.priceM2)} m²</div>`:''}
+      <div class="product-price">AHORA ${fmt(p.priceCja)}</div>
+      <div style="font-size:.6rem;color:var(--muted);margin-bottom:.6rem">Con IVA incluido · COP</div>
+      <button class="btn-add" onclick="showToast('${p.name} — solicitud enviada por WhatsApp')">Agregar al carrito</button>
+    `;
+    if(!p.photoUrl){const c=card.querySelector('canvas');drawTile(c,p.color,p.type==='pared'?'rect':'square');}
+    track.appendChild(card);
+  });
+
+  const vc=getVisibleCount();
+  const pages=Math.max(1,Math.ceil(fp.length/vc));
+  for(let i=0;i<pages;i++){
+    const d=document.createElement('button');
+    d.className='dot'+(i===0?' active':'');
+    d.onclick=()=>goTo(i);
+    dots.appendChild(d);
+  }
+  updateCarousel();
+}
+
+function updateCarousel(){
+  const vc=getVisibleCount();
+  const cards=document.querySelectorAll('.product-card');
+  const cardW=cards.length?cards[0].offsetWidth+1.5:0;
+  document.getElementById('carouselTrack').style.transform=`translateX(-${carouselIndex*vc*cardW}px)`;
+  document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active',i===carouselIndex));
+}
+
+function goTo(i){
+  const vc=getVisibleCount();
+  const max=Math.max(0,Math.ceil(filteredProducts().length/vc)-1);
+  carouselIndex=Math.max(0,Math.min(i,max));
+  updateCarousel();
+}
+
+document.getElementById('prevBtn').onclick=()=>goTo(carouselIndex-1);
+document.getElementById('nextBtn').onclick=()=>goTo(carouselIndex+1);
+
+document.querySelectorAll('.filter-btn').forEach(b=>{
+  b.onclick=function(){
+    document.querySelectorAll('.filter-btn').forEach(x=>x.classList.remove('active'));
+    this.classList.add('active');
+    currentFilter=this.dataset.filter;
+    buildCarousel();
+  }
+});
+window.addEventListener('resize',()=>{buildCarousel()});
+
+/* ══════════════════════════════════════
+   VISUALIZADOR
+══════════════════════════════════════ */
+
+function buildPickers(){
+  const fp=document.getElementById('floorPicker');
+  const wp=document.getElementById('wallPicker');
+  fp.innerHTML='';wp.innerHTML='';
+
+  const floors=products.filter(p=>p.type==='piso').slice(0,6);
+  const walls=products.filter(p=>p.type==='pared').slice(0,6);
+
+  floors.forEach((p,i)=>{
+    const div=document.createElement('div');
+    const thumb=p.photoUrl?`<img src="${p.photoUrl}" style="width:60px;height:60px;object-fit:cover"/>`:`<canvas width="60" height="60"></canvas>`;
+    div.innerHTML=`<div class="tile-option${i===0?' selected':''}" data-idx="${products.indexOf(p)}" data-role="floor">${thumb}</div><div class="tile-name">${p.name.split(' ').slice(0,3).join(' ')}</div>`;
+    if(!p.photoUrl){const c=div.querySelector('canvas');drawTile(c,p.color,'square');}
+    div.querySelector('.tile-option').onclick=function(){
+      document.querySelectorAll('#floorPicker .tile-option').forEach(x=>x.classList.remove('selected'));
+      this.classList.add('selected');
+      selectedFloor=+this.dataset.idx;
+      renderRoom();updateSelectedInfo();
+    };
+    fp.appendChild(div);
+  });
+  if(!floors.length){fp.innerHTML='<p style="font-size:.72rem;color:var(--muted)">No hay productos de piso aún.</p>'}
+
+  walls.forEach((p,i)=>{
+    const div=document.createElement('div');
+    const thumb=p.photoUrl?`<img src="${p.photoUrl}" style="width:60px;height:60px;object-fit:cover"/>`:`<canvas width="60" height="60"></canvas>`;
+    div.innerHTML=`<div class="tile-option${i===0?' selected':''}" data-idx="${products.indexOf(p)}" data-role="wall">${thumb}</div><div class="tile-name">${p.name.split(' ').slice(0,3).join(' ')}</div>`;
+    if(!p.photoUrl){const c=div.querySelector('canvas');drawTile(c,p.color,'rect');}
+    div.querySelector('.tile-option').onclick=function(){
+      document.querySelectorAll('#wallPicker .tile-option').forEach(x=>x.classList.remove('selected'));
+      this.classList.add('selected');
+      selectedWall=+this.dataset.idx;
+      renderRoom();updateSelectedInfo();
+    };
+    wp.appendChild(div);
+  });
+  if(!walls.length){wp.innerHTML='<p style="font-size:.72rem;color:var(--muted)">No hay productos de pared aún.</p>'}
+}
+
+function updateSelectedInfo(){
+  const f=products[selectedFloor];
+  const w=products[selectedWall];
+  document.getElementById('selectedInfo').innerHTML=`
+    <div style="margin-bottom:.6rem"><strong style="color:var(--gold)">Piso:</strong> ${f?f.name:'—'}<br>
+    ${f?`<span style="color:var(--muted2)">${fmt(f.priceM2)} m² · ${fmt(f.priceCja)} cja</span>`:''}</div>
+    <div><strong style="color:var(--gold)">Pared:</strong> ${w?w.name:'—'}<br>
+    ${w?`<span style="color:var(--muted2)">${fmt(w.priceM2||null)} · ${fmt(w.priceCja)} cja</span>`:''}</div>
+  `;
+}
+
+function renderRoom(){
+  const canvas=document.getElementById('roomCanvas');
+  const dpr=window.devicePixelRatio||1;
+  const W=canvas.parentElement.clientWidth||700;
+  const H=Math.round(W*0.62);
+  canvas.width=W*dpr; canvas.height=H*dpr;
+  canvas.style.width=W+'px'; canvas.style.height=H+'px';
+  const ctx=canvas.getContext('2d');
+  ctx.scale(dpr,dpr);
+
+  const fp=products[selectedFloor];
+  const wp=products[selectedWall];
+  const floorCol=fp?fp.color:'#b0a898';
+  const wallCol=wp?wp.color:'#d6cfc6';
+  const floorImg=fp&&fp.photo?fp.photo:null;
+  const wallImg=wp&&wp.photo?wp.photo:null;
+
+  const rooms={
+    sala:  {drawFn:drawSala},
+    bano:  {drawFn:drawBano},
+    cocina:{drawFn:drawCocina},
+    cuarto:{drawFn:drawCuarto},
+    lavado:{drawFn:drawLavado}
+  };
+  (rooms[currentRoom]||rooms.sala).drawFn(ctx,W,H,floorCol,wallCol,floorImg,wallImg,fp,wp);
+}
+
+/* ─ helpers ─ */
+function hex2rgb(hex){
+  const r=parseInt(hex.slice(1,3),16);
+  const g=parseInt(hex.slice(3,5),16);
+  const b=parseInt(hex.slice(5,7),16);
+  return {r,g,b};
+}
+function shadeColor(hex,pct){
+  let {r,g,b}=hex2rgb(hex);
+  r=Math.max(0,Math.min(255,Math.round(r*(1+pct))));
+  g=Math.max(0,Math.min(255,Math.round(g*(1+pct))));
+  b=Math.max(0,Math.min(255,Math.round(b*(1+pct))));
+  return '#'+[r,g,b].map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+function rgba(hex,a){const {r,g,b}=hex2rgb(hex);return `rgba(${r},${g},${b},${a})`;}
+
+function clipAndFill(ctx,pts,fillFn){
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(...pts[0]);
+  pts.slice(1).forEach(p=>ctx.lineTo(...p));
+  ctx.closePath();
+  ctx.clip();
+  fillFn(ctx);
+  ctx.restore();
+}
+
+function drawTiledSurface(ctx,pts,color,photoImg,role,W,H,formatId){
+  /* Flat fill + photo overlay + grout lines inside a clipped polygon */
+  const minX=Math.min(...pts.map(p=>p[0]));
+  const maxX=Math.max(...pts.map(p=>p[0]));
+  const minY=Math.min(...pts.map(p=>p[1]));
+  const maxY=Math.max(...pts.map(p=>p[1]));
+
+  clipAndFill(ctx,pts,c=>{
+    // base fill or photo
+    if(photoImg&&photoImg.complete){
+      c.drawImage(photoImg,minX,minY,maxX-minX,maxY-minY);
+      // tint overlay
+      c.fillStyle=rgba(color,.18);
+      c.fillRect(minX,minY,maxX-minX,maxY-minY);
+    } else {
+      c.fillStyle=color;
+      c.fillRect(minX,minY,maxX-minX,maxY-minY);
+      // subtle noise texture
+      for(let i=0;i<120;i++){
+        const px=minX+Math.random()*(maxX-minX);
+        const py=minY+Math.random()*(maxY-minY);
+        const lum=Math.random()>.5?255:0;
+        c.fillStyle=`rgba(${lum},${lum},${lum},${Math.random()*.045})`;
+        c.fillRect(px,py,Math.random()*5+1,Math.random()*3+1);
+      }
+    }
+    // grout lines
+    const fmtEl=document.getElementById(role==='floor'?'floorFormat':'wallFormat');
+    const fmtVal=(fmtEl?fmtEl.value:'60x60').split('x').map(Number);
+    const tw=role==='floor'?(W*fmtVal[0]/320):(W*fmtVal[0]/280);
+    const th=role==='floor'?(H*fmtVal[1]/300):(H*fmtVal[1]/340);
+    c.strokeStyle='rgba(0,0,0,0.18)';c.lineWidth=.8;
+    for(let x=minX;x<=maxX+tw;x+=tw){c.beginPath();c.moveTo(x,minY);c.lineTo(x,maxY);c.stroke();}
+    for(let y=minY;y<=maxY+th;y+=th){c.beginPath();c.moveTo(minX,y);c.lineTo(maxX,y);c.stroke();}
+    // gloss shimmer
+    const gl=c.createLinearGradient(minX,minY,maxX,maxY);
+    gl.addColorStop(0,'rgba(255,255,255,0.10)');
+    gl.addColorStop(.4,'rgba(255,255,255,0.04)');
+    gl.addColorStop(1,'rgba(255,255,255,0.0)');
+    c.fillStyle=gl;
+    c.fillRect(minX,minY,maxX-minX,maxY-minY);
+  });
+}
+
+function label(ctx,text,x,y,W){
+  ctx.save();
+  ctx.font=`500 ${Math.round(W*.015)}px Inter,sans-serif`;
+  ctx.fillStyle='rgba(201,169,110,0.75)';
+  ctx.letterSpacing='.15em';
+  ctx.fillText(text.toUpperCase(),x,y);
+  ctx.restore();
+}
+
+/* ────────────────────────────────────────
+   BAÑO — perspectiva realista con ducha,
+   inodoro, lavamanos, espejo, vidrio
+──────────────────────────────────────── */
+function drawBano(ctx,W,H,floorCol,wallCol,floorImg,wallImg,fp,wp){
+  // bg
+  ctx.fillStyle='#1a1a1a';ctx.fillRect(0,0,W,H);
+
+  const vx=W*.5, vy=H*.3;  // punto de fuga
+  const ceilY=H*.04, floorY=H*.96;
+  const leftX=W*.06, rightX=W*.94;
+
+  // ── Pared trasera
+  drawTiledSurface(ctx,[[W*.22,H*.08],[W*.78,H*.08],[W*.78,H*.72],[W*.22,H*.72]],wallCol,wallImg,'wall',W,H);
+  // ── Pared izquierda (ducha)
+  drawTiledSurface(ctx,[[leftX,ceilY],[W*.22,H*.08],[W*.22,H*.72],[leftX,floorY]],shadeColor(wallCol,-.18),wallImg,'wall',W,H);
+  // ── Pared derecha
+  drawTiledSurface(ctx,[[W*.78,H*.08],[rightX,ceilY],[rightX,floorY],[W*.78,H*.72]],shadeColor(wallCol,.06),wallImg,'wall',W,H);
+
+  // ── Piso
+  drawTiledSurface(ctx,[[leftX,floorY],[W*.22,H*.72],[W*.78,H*.72],[rightX,floorY]],floorCol,floorImg,'floor',W,H);
+
+  // ── Techo
+  ctx.fillStyle='#2a2a2a';
+  ctx.beginPath();ctx.moveTo(leftX,ceilY);ctx.lineTo(rightX,ceilY);ctx.lineTo(W*.78,H*.08);ctx.lineTo(W*.22,H*.08);ctx.closePath();ctx.fill();
+  // downlight círculos
+  [[W*.35,H*.06],[W*.65,H*.06]].forEach(([cx,cy])=>{
+    const g=ctx.createRadialGradient(cx,cy,0,cx,cy,W*.045);
+    g.addColorStop(0,'rgba(255,240,200,.55)');g.addColorStop(1,'rgba(255,240,200,0)');
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,W*.045,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='rgba(255,240,200,.9)';ctx.beginPath();ctx.arc(cx,cy,W*.012,0,Math.PI*2);ctx.fill();
+  });
+
+  // ── ESPEJO (pared trasera)
+  const mX=W*.32, mY=H*.10, mW=W*.22, mH=H*.28;
+  const mirrorG=ctx.createLinearGradient(mX,mY,mX+mW,mY+mH);
+  mirrorG.addColorStop(0,'rgba(200,220,240,.55)');mirrorG.addColorStop(1,'rgba(160,180,200,.35)');
+  ctx.fillStyle=mirrorG;ctx.fillRect(mX,mY,mW,mH);
+  ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=2;ctx.strokeRect(mX,mY,mW,mH);
+  // reflejo en espejo
+  const refl=ctx.createLinearGradient(mX,mY,mX+mW*.4,mY);
+  refl.addColorStop(0,'rgba(255,255,255,.15)');refl.addColorStop(1,'rgba(255,255,255,0)');
+  ctx.fillStyle=refl;ctx.fillRect(mX,mY,mW,mH);
+  // LED espejo
+  const ledG=ctx.createLinearGradient(mX,mY-4,mX+mW,mY-4);
+  ledG.addColorStop(0,'rgba(255,240,200,0)');ledG.addColorStop(.5,'rgba(255,240,200,.7)');ledG.addColorStop(1,'rgba(255,240,200,0)');
+  ctx.fillStyle=ledG;ctx.fillRect(mX,mY-6,mW,4);
+
+  // ── LAVAMANOS flotante (bajo espejo)
+  const lX=W*.33, lY=H*.44, lW=W*.20, lH=H*.07;
+  ctx.fillStyle='rgba(240,238,235,.92)';ctx.beginPath();ctx.roundRect(lX,lY,lW,lH,4);ctx.fill();
+  ctx.strokeStyle='rgba(0,0,0,.2)';ctx.lineWidth=1;ctx.strokeRect(lX,lY,lW,lH);
+  // grifo
+  ctx.fillStyle='#c0c0c0';ctx.fillRect(lX+lW*.42,lY-lH*.4,lW*.06,lH*.4);
+  ctx.beginPath();ctx.arc(lX+lW*.45,lY-lH*.4,lW*.055,Math.PI,0);ctx.fillStyle='#b0b0b0';ctx.fill();
+  // mueble bajo lavamanos
+  ctx.fillStyle='#5a4a38';ctx.fillRect(lX,lY+lH,lW,H*.09);
+  ctx.strokeStyle='rgba(255,255,255,.08)';ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(lX+lW*.5,lY+lH);ctx.lineTo(lX+lW*.5,lY+lH+H*.09);ctx.stroke();
+  // shadow lavamanos
+  const shG=ctx.createLinearGradient(lX,lY+lH,lX,lY+lH+H*.03);
+  shG.addColorStop(0,'rgba(0,0,0,.25)');shG.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle=shG;ctx.fillRect(lX,lY+lH,lW,H*.03);
+
+  // ── MAMPARA DUCHA (izquierda) — vidrio transparente con reborde
+  const gX=leftX, gW=W*.22-leftX;
+  ctx.save();
+  ctx.strokeStyle='rgba(200,220,240,.6)';ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(W*.22,H*.10);ctx.lineTo(W*.22,H*.72);ctx.stroke();
+  const glassG=ctx.createLinearGradient(gX,0,W*.22,0);
+  glassG.addColorStop(0,'rgba(180,210,240,.08)');glassG.addColorStop(1,'rgba(180,210,240,.22)');
+  ctx.fillStyle=glassG;
+  ctx.beginPath();ctx.moveTo(gX,ceilY+H*.04);ctx.lineTo(W*.22,H*.10);ctx.lineTo(W*.22,H*.72);ctx.lineTo(gX,floorY-H*.04);ctx.closePath();ctx.fill();
+  // reflejo vidrio
+  ctx.fillStyle='rgba(255,255,255,.08)';ctx.fillRect(gX+gW*.1,H*.12,gW*.12,H*.5);
+  ctx.restore();
+
+  // ── DUCHA: cabezal lluvia
+  const shX=W*.13, shY=H*.12;
+  ctx.fillStyle='#888';ctx.fillRect(shX,shY,W*.06,H*.015);
+  // tubería
+  ctx.strokeStyle='#888';ctx.lineWidth=W*.008;
+  ctx.beginPath();ctx.moveTo(shX+W*.03,shY);ctx.lineTo(shX+W*.03,H*.08);ctx.stroke();
+  // rayos de agua
+  ctx.strokeStyle='rgba(180,220,255,.35)';ctx.lineWidth=.7;
+  for(let i=0;i<8;i++){
+    const sx=shX+W*.005+i*(W*.006);
+    ctx.beginPath();ctx.moveTo(sx,shY+H*.015);ctx.lineTo(sx-W*.005,shY+H*.09);ctx.stroke();
+  }
+
+  // ── INODORO (pared trasera, lado derecho)
+  const tX=W*.62, tY=H*.52;
+  // cisterna
+  ctx.fillStyle='rgba(242,240,238,.95)';ctx.beginPath();ctx.roundRect(tX,tY,W*.12,H*.1,3);ctx.fill();
+  ctx.strokeStyle='rgba(0,0,0,.15)';ctx.lineWidth=.8;ctx.strokeRect(tX,tY,W*.12,H*.1);
+  // taza
+  ctx.fillStyle='rgba(242,240,238,.95)';ctx.beginPath();ctx.roundRect(tX-W*.01,tY+H*.1,W*.14,H*.12,6);ctx.fill();
+  ctx.strokeStyle='rgba(0,0,0,.1)';ctx.lineWidth=.8;ctx.strokeRect(tX-W*.01,tY+H*.1,W*.14,H*.12);
+  // tapa
+  ctx.fillStyle='rgba(248,246,244,.9)';ctx.beginPath();ctx.roundRect(tX-W*.005,tY+H*.095,W*.13,H*.025,3);ctx.fill();
+
+  label(ctx,'Baño',W*.06,H*.93,W);
+}
+
+/* ──────────────────────────────────────
+   SALA — sofá, mesa, ventana, cuadro
+────────────────────────────────────── */
+function drawSala(ctx,W,H,floorCol,wallCol,floorImg,wallImg,fp,wp){
+  ctx.fillStyle='#111';ctx.fillRect(0,0,W,H);
+
+  const ceilY=H*.04, floorY=H*.97;
+  const leftX=W*.04, rightX=W*.96;
+
+  drawTiledSurface(ctx,[[W*.18,H*.07],[W*.82,H*.07],[W*.82,H*.68],[W*.18,H*.68]],wallCol,wallImg,'wall',W,H);
+  drawTiledSurface(ctx,[[leftX,ceilY],[W*.18,H*.07],[W*.18,H*.68],[leftX,floorY]],shadeColor(wallCol,-.2),wallImg,'wall',W,H);
+  drawTiledSurface(ctx,[[W*.82,H*.07],[rightX,ceilY],[rightX,floorY],[W*.82,H*.68]],shadeColor(wallCol,.07),wallImg,'wall',W,H);
+  drawTiledSurface(ctx,[[leftX,floorY],[W*.18,H*.68],[W*.82,H*.68],[rightX,floorY]],floorCol,floorImg,'floor',W,H);
+
+  // techo
+  ctx.fillStyle='#252525';
+  ctx.beginPath();ctx.moveTo(leftX,ceilY);ctx.lineTo(rightX,ceilY);ctx.lineTo(W*.82,H*.07);ctx.lineTo(W*.18,H*.07);ctx.closePath();ctx.fill();
+  // lamp spot
+  const lcx=W*.5,lcy=H*.055;
+  const lg=ctx.createRadialGradient(lcx,lcy,0,lcx,lcy,W*.06);
+  lg.addColorStop(0,'rgba(255,235,190,.45)');lg.addColorStop(1,'rgba(255,235,190,0)');
+  ctx.fillStyle=lg;ctx.beginPath();ctx.arc(lcx,lcy,W*.06,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='rgba(255,235,190,.85)';ctx.beginPath();ctx.arc(lcx,lcy,W*.011,0,Math.PI*2);ctx.fill();
+
+  // ── VENTANA
+  const wX=W*.28, wY=H*.11, wW=W*.22, wH=H*.32;
+  const skyG=ctx.createLinearGradient(wX,wY,wX,wY+wH);
+  skyG.addColorStop(0,'#87CEEB');skyG.addColorStop(1,'#d0e8f5');
+  ctx.fillStyle=skyG;ctx.fillRect(wX,wY,wW,wH);
+  ctx.strokeStyle='rgba(255,255,255,.5)';ctx.lineWidth=2.5;ctx.strokeRect(wX,wY,wW,wH);
+  // travesaños
+  ctx.strokeStyle='rgba(255,255,255,.5)';ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(wX+wW*.5,wY);ctx.lineTo(wX+wW*.5,wY+wH);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(wX,wY+wH*.5);ctx.lineTo(wX+wW,wY+wH*.5);ctx.stroke();
+  // luz entrante
+  const sunG=ctx.createLinearGradient(wX,wY,wX+wW*.8,wY+wH*.8);
+  sunG.addColorStop(0,'rgba(255,240,200,.12)');sunG.addColorStop(1,'rgba(255,240,200,0)');
+  ctx.fillStyle=sunG;ctx.fillRect(wX,wY,wW,wH);
+  // cortina izquierda
+  ctx.fillStyle='rgba(220,210,195,.7)';ctx.beginPath();ctx.moveTo(wX-W*.01,wY-H*.01);ctx.lineTo(wX+wW*.18,wY-H*.01);ctx.lineTo(wX+wW*.13,wY+wH+H*.01);ctx.lineTo(wX-W*.01,wY+wH+H*.01);ctx.closePath();ctx.fill();
+  // cortina derecha
+  ctx.beginPath();ctx.moveTo(wX+wW*.82,wY-H*.01);ctx.lineTo(wX+wW+W*.01,wY-H*.01);ctx.lineTo(wX+wW+W*.01,wY+wH+H*.01);ctx.lineTo(wX+wW*.87,wY+wH+H*.01);ctx.closePath();ctx.fill();
+
+  // ── CUADRO decorativo
+  const cX=W*.60, cY=H*.13, cW=W*.14, cH=H*.22;
+  ctx.fillStyle='#2c2c2c';ctx.fillRect(cX-2,cY-2,cW+4,cH+4);
+  const artG=ctx.createLinearGradient(cX,cY,cX+cW,cY+cH);
+  artG.addColorStop(0,'#3a3060');artG.addColorStop(.5,'#8b4a6e');artG.addColorStop(1,'#c9703a');
+  ctx.fillStyle=artG;ctx.fillRect(cX,cY,cW,cH);
+  ctx.strokeStyle='rgba(201,169,110,.6)';ctx.lineWidth=1.5;ctx.strokeRect(cX,cY,cW,cH);
+
+  // ── SOFÁ
+  const sX=W*.2, sY=H*.56, sW=W*.6, sH=H*.12;
+  // patas
+  [[sX+sW*.05,sY+sH],[sX+sW*.95,sY+sH]].forEach(([px,py])=>{
+    ctx.fillStyle='#3a2e20';ctx.fillRect(px-W*.008,py,W*.016,H*.04);
+  });
+  // cuerpo
+  ctx.fillStyle='#3d3530';ctx.beginPath();ctx.roundRect(sX,sY,sW,sH,4);ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,.06)';ctx.lineWidth=1;ctx.strokeRect(sX,sY,sW,sH);
+  // respaldo
+  ctx.fillStyle='#4a4240';ctx.beginPath();ctx.roundRect(sX,sY-sH*.7,sW,sH*.72,4);ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,.05)';ctx.lineWidth=1;ctx.strokeRect(sX,sY-sH*.7,sW,sH*.72);
+  // brazos
+  ctx.fillStyle='#3d3530';
+  ctx.beginPath();ctx.roundRect(sX-sW*.02,sY-sH*.5,sW*.06,sH*1.5,3);ctx.fill();
+  ctx.beginPath();ctx.roundRect(sX+sW*.96,sY-sH*.5,sW*.06,sH*1.5,3);ctx.fill();
+  // cojines
+  ['#504845','#48403c','#504845'].forEach((c,i)=>{
+    ctx.fillStyle=c;
+    ctx.beginPath();ctx.roundRect(sX+sW*.03+i*sW*.315,sY-sH*.65,sW*.30,sH*.68,4);ctx.fill();
+    ctx.strokeStyle='rgba(255,255,255,.04)';ctx.lineWidth=.8;
+    ctx.strokeRect(sX+sW*.03+i*sW*.315,sY-sH*.65,sW*.30,sH*.68);
+  });
+  // highlight sofá
+  const sfG=ctx.createLinearGradient(sX,sY-sH*.7,sX,sY);
+  sfG.addColorStop(0,'rgba(255,255,255,.07)');sfG.addColorStop(1,'rgba(255,255,255,0)');
+  ctx.fillStyle=sfG;ctx.fillRect(sX,sY-sH*.7,sW,sH*.72);
+
+  // ── MESA DE CENTRO
+  const tX=W*.32, tY=H*.70, tW=W*.36, tH=H*.04;
+  ctx.fillStyle='rgba(30,25,18,.9)';ctx.beginPath();ctx.roundRect(tX,tY,tW,tH,3);ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,.08)';ctx.fillRect(tX,tY,tW,tH*.3);
+  // patas mesa
+  [[tX+tW*.1,tY+tH],[tX+tW*.9,tY+tH]].forEach(([px,py])=>{
+    ctx.fillStyle='#2a2018';ctx.fillRect(px-W*.006,py,W*.012,H*.05);
+  });
+
+  label(ctx,'Sala',W*.05,H*.93,W);
+}
+
+/* ──────────────────────────────────────
+   COCINA — gabinetes, mesón, ventana
+────────────────────────────────────── */
+function drawCocina(ctx,W,H,floorCol,wallCol,floorImg,wallImg,fp,wp){
+  ctx.fillStyle='#111';ctx.fillRect(0,0,W,H);
+  const ceilY=H*.04, floorY=H*.97, leftX=W*.05, rightX=W*.95;
+
+  drawTiledSurface(ctx,[[W*.2,H*.08],[W*.8,H*.08],[W*.8,H*.7],[W*.2,H*.7]],wallCol,wallImg,'wall',W,H);
+  drawTiledSurface(ctx,[[leftX,ceilY],[W*.2,H*.08],[W*.2,H*.7],[leftX,floorY]],shadeColor(wallCol,-.2),wallImg,'wall',W,H);
+  drawTiledSurface(ctx,[[W*.8,H*.08],[rightX,ceilY],[rightX,floorY],[W*.8,H*.7]],shadeColor(wallCol,.06),wallImg,'wall',W,H);
+  drawTiledSurface(ctx,[[leftX,floorY],[W*.2,H*.7],[W*.8,H*.7],[rightX,floorY]],floorCol,floorImg,'floor',W,H);
+  ctx.fillStyle='#222';ctx.beginPath();ctx.moveTo(leftX,ceilY);ctx.lineTo(rightX,ceilY);ctx.lineTo(W*.8,H*.08);ctx.lineTo(W*.2,H*.08);ctx.closePath();ctx.fill();
+
+  // ── GABINETES ALTOS
+  const gbY=H*.10, gbH=H*.22;
+  [[W*.22,W*.44],[W*.53,W*.78]].forEach(([x1,x2])=>{
+    ctx.fillStyle='#2e2822';ctx.fillRect(x1,gbY,x2-x1,gbH);
+    ctx.strokeStyle='rgba(255,255,255,.08)';ctx.lineWidth=1;ctx.strokeRect(x1,gbY,x2-x1,gbH);
+    // puertas
+    const mid=(x1+x2)/2;
+    ctx.strokeStyle='rgba(255,255,255,.06)';ctx.beginPath();ctx.moveTo(mid,gbY);ctx.lineTo(mid,gbY+gbH);ctx.stroke();
+    // jaladores
+    [x1+(x2-x1)*.25, x1+(x2-x1)*.75].forEach(hx=>{
+      ctx.fillStyle='#888';ctx.fillRect(hx-W*.008,gbY+gbH*.45,W*.016,H*.025);
+    });
+  });
+
+  // ── VENTANA entre gabinetes
+  const vwX=W*.44, vwY=gbY, vwW=W*.09, vwH=gbH;
+  const skyG=ctx.createLinearGradient(vwX,vwY,vwX,vwY+vwH);
+  skyG.addColorStop(0,'#a8d8ea');skyG.addColorStop(1,'#cce8f4');
+  ctx.fillStyle=skyG;ctx.fillRect(vwX,vwY,vwW,vwH);
+  ctx.strokeStyle='rgba(255,255,255,.4)';ctx.lineWidth=2;ctx.strokeRect(vwX,vwY,vwW,vwH);
+  ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.moveTo(vwX,vwY+vwH*.5);ctx.lineTo(vwX+vwW,vwY+vwH*.5);ctx.stroke();
+
+  // ── MESÓN / ENCIMERA
+  const ctX=W*.2, ctY=H*.44, ctW=W*.6, ctH=H*.04;
+  ctx.fillStyle='#e8e4de';ctx.beginPath();ctx.roundRect(ctX,ctY,ctW,ctH,2);ctx.fill();
+  // borde frontal mesón
+  ctx.fillStyle='#d8d4ce';ctx.fillRect(ctX,ctY+ctH,ctW,H*.012);
+  // reflejo mesón
+  ctx.fillStyle='rgba(255,255,255,.3)';ctx.fillRect(ctX,ctY,ctW,ctH*.2);
+
+  // ── GABINETES BAJOS
+  ctx.fillStyle='#2e2822';ctx.fillRect(ctX,ctY+ctH+H*.012,ctW,H*.2);
+  ctx.strokeStyle='rgba(255,255,255,.07)';ctx.lineWidth=1;ctx.strokeRect(ctX,ctY+ctH+H*.012,ctW,H*.2);
+  // puertas bajos
+  for(let i=0;i<4;i++){
+    const dx=ctX+i*ctW*.25;
+    ctx.strokeStyle='rgba(255,255,255,.06)';ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(dx+ctW*.25,ctY+ctH+H*.012);ctx.lineTo(dx+ctW*.25,ctY+ctH+H*.012+H*.2);ctx.stroke();
+    ctx.fillStyle='#888';ctx.fillRect(dx+ctW*.115,ctY+ctH+H*.12,W*.016,H*.02);
+  }
+
+  // ── FREGADERO
+  const skX=W*.38, skY=ctY-H*.015, skW=W*.24, skH=H*.03;
+  ctx.fillStyle='#c8c4c0';ctx.beginPath();ctx.roundRect(skX,skY,skW,skH,2);ctx.fill();
+  ctx.strokeStyle='rgba(0,0,0,.2)';ctx.lineWidth=1;ctx.strokeRect(skX,skY,skW,skH);
+  // divisor fregadero
+  ctx.strokeStyle='rgba(0,0,0,.15)';ctx.beginPath();ctx.moveTo(W*.5,skY);ctx.lineTo(W*.5,skY+skH);ctx.stroke();
+  // grifo cocina
+  ctx.fillStyle='#aaa';ctx.fillRect(W*.485,skY-H*.07,W*.03,H*.07);
+  ctx.beginPath();ctx.arc(W*.5,skY-H*.07,W*.015,Math.PI,0);ctx.fillStyle='#999';ctx.fill();
+
+  // ── CAMPANA EXTRACTORA
+  const exX=W*.37, exY=H*.1, exW=W*.26;
+  ctx.fillStyle='#3a3a3a';
+  ctx.beginPath();ctx.moveTo(exX,exY+H*.06);ctx.lineTo(exX+exW*.15,exY);ctx.lineTo(exX+exW*.85,exY);ctx.lineTo(exX+exW,exY+H*.06);ctx.closePath();ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,.1)';ctx.lineWidth=1;ctx.stroke();
+  // LED campana
+  const ledG=ctx.createLinearGradient(exX,exY+H*.058,exX+exW,exY+H*.058);
+  ledG.addColorStop(0,'rgba(255,235,180,0)');ledG.addColorStop(.5,'rgba(255,235,180,.5)');ledG.addColorStop(1,'rgba(255,235,180,0)');
+  ctx.fillStyle=ledG;ctx.fillRect(exX,exY+H*.055,exW,H*.008);
+
+  label(ctx,'Cocina',W*.06,H*.93,W);
+}
+
+/* ──────────────────────────────────────
+   CUARTO — cama, cómoda, lámparas, closet
+────────────────────────────────────── */
+function drawCuarto(ctx,W,H,floorCol,wallCol,floorImg,wallImg,fp,wp){
+  ctx.fillStyle='#0e0e0e';ctx.fillRect(0,0,W,H);
+  const ceilY=H*.04, floorY=H*.97, leftX=W*.05, rightX=W*.95;
+
+  drawTiledSurface(ctx,[[W*.2,H*.08],[W*.8,H*.08],[W*.8,H*.7],[W*.2,H*.7]],wallCol,wallImg,'wall',W,H);
+  drawTiledSurface(ctx,[[leftX,ceilY],[W*.2,H*.08],[W*.2,H*.7],[leftX,floorY]],shadeColor(wallCol,-.2),wallImg,'wall',W,H);
+  drawTiledSurface(ctx,[[W*.8,H*.08],[rightX,ceilY],[rightX,floorY],[W*.8,H*.7]],shadeColor(wallCol,.06),wallImg,'wall',W,H);
+  drawTiledSurface(ctx,[[leftX,floorY],[W*.2,H*.7],[W*.8,H*.7],[rightX,floorY]],floorCol,floorImg,'floor',W,H);
+  ctx.fillStyle='#1e1e1e';ctx.beginPath();ctx.moveTo(leftX,ceilY);ctx.lineTo(rightX,ceilY);ctx.lineTo(W*.8,H*.08);ctx.lineTo(W*.2,H*.08);ctx.closePath();ctx.fill();
+
+  // lámpara techo
+  ctx.fillStyle='#444';ctx.fillRect(W*.48,ceilY,W*.04,H*.04);
+  ctx.fillStyle='#333';ctx.beginPath();ctx.arc(W*.5,ceilY+H*.04,W*.04,0,Math.PI*2);ctx.fill();
+  const llG=ctx.createRadialGradient(W*.5,ceilY+H*.04,0,W*.5,ceilY+H*.04,W*.12);
+  llG.addColorStop(0,'rgba(255,235,180,.4)');llG.addColorStop(1,'rgba(255,235,180,0)');
+  ctx.fillStyle=llG;ctx.beginPath();ctx.arc(W*.5,ceilY+H*.04,W*.12,0,Math.PI*2);ctx.fill();
+
+  // ── CLOSET (pared izquierda)
+  const clX=leftX+W*.01, clY=H*.1, clW=W*.11, clH=H*.55;
+  ctx.fillStyle='#2a2318';ctx.fillRect(clX,clY,clW,clH);
+  ctx.strokeStyle='rgba(255,255,255,.06)';ctx.lineWidth=1;ctx.strokeRect(clX,clY,clW,clH);
+  ctx.beginPath();ctx.moveTo(clX+clW*.5,clY);ctx.lineTo(clX+clW*.5,clY+clH);ctx.stroke();
+  [.25,.75].forEach(f=>{ctx.fillStyle='#888';ctx.fillRect(clX+clW*f-W*.006,clY+clH*.45,W*.012,H*.03);});
+
+  // ── CAMA
+  const bX=W*.22, bY=H*.46, bW=W*.55, bH=H*.2;
+  // patas
+  [[bX+bW*.05,bY+bH],[bX+bW*.95,bY+bH]].forEach(([px,py])=>{ctx.fillStyle='#2a2018';ctx.fillRect(px-W*.01,py,W*.02,H*.05);});
+  // base
+  ctx.fillStyle='#2a2018';ctx.fillRect(bX,bY,bW,bH);
+  // colchón
+  ctx.fillStyle='#e8e2d8';ctx.beginPath();ctx.roundRect(bX+bW*.02,bY-H*.05,bW*.96,bH*.7,4);ctx.fill();
+  ctx.strokeStyle='rgba(0,0,0,.1)';ctx.lineWidth=.8;ctx.strokeRect(bX+bW*.02,bY-H*.05,bW*.96,bH*.7);
+  // sábanas/cobija
+  ctx.fillStyle='#4a5568';ctx.beginPath();ctx.roundRect(bX+bW*.02,bY-H*.05,bW*.96,bH*.45,4);ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,.06)';ctx.lineWidth=.8;ctx.strokeRect(bX+bW*.02,bY-H*.05,bW*.96,bH*.45);
+  // pliegue cobija
+  const fG=ctx.createLinearGradient(bX,bY-H*.05,bX,bY+bH*.2);
+  fG.addColorStop(0,'rgba(255,255,255,.08)');fG.addColorStop(1,'rgba(0,0,0,.1)');
+  ctx.fillStyle=fG;ctx.fillRect(bX+bW*.02,bY-H*.05,bW*.96,bH*.45);
+  // almohadas
+  ['#f0ece4','#e8e2d8'].forEach((c,i)=>{
+    ctx.fillStyle=c;ctx.beginPath();ctx.roundRect(bX+bW*.06+i*bW*.44,bY-H*.12,bW*.38,H*.09,5);ctx.fill();
+    ctx.strokeStyle='rgba(0,0,0,.1)';ctx.lineWidth=.8;ctx.strokeRect(bX+bW*.06+i*bW*.44,bY-H*.12,bW*.38,H*.09);
+  });
+  // cabecera
+  ctx.fillStyle='#1e1810';ctx.beginPath();ctx.roundRect(bX,bY-H*.22,bW,H*.13,4);ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,.04)';ctx.lineWidth=1;ctx.strokeRect(bX,bY-H*.22,bW,H*.13);
+
+  // ── LÁMPARAS NOCHE (lado cama)
+  [[bX-W*.04,bY-H*.16],[bX+bW+W*.01,bY-H*.16]].forEach(([lx,ly])=>{
+    ctx.fillStyle='#2a2018';ctx.fillRect(lx,ly,W*.035,H*.06);
+    // pantalla
+    ctx.fillStyle='#d4b483';ctx.beginPath();ctx.moveTo(lx-W*.01,ly);ctx.lineTo(lx+W*.045,ly);ctx.lineTo(lx+W*.035,ly-H*.06);ctx.lineTo(lx,ly-H*.06);ctx.closePath();ctx.fill();
+    // luz
+    const lampG=ctx.createRadialGradient(lx+W*.018,ly,0,lx+W*.018,ly,W*.07);
+    lampG.addColorStop(0,'rgba(255,220,150,.35)');lampG.addColorStop(1,'rgba(255,220,150,0)');
+    ctx.fillStyle=lampG;ctx.beginPath();ctx.arc(lx+W*.018,ly,W*.07,0,Math.PI*2);ctx.fill();
+  });
+
+  // ── CÓMODA (pared derecha)
+  const cmX=rightX-W*.12, cmY=H*.3, cmW=W*.1, cmH=H*.35;
+  ctx.fillStyle='#221c12';ctx.fillRect(cmX,cmY,cmW,cmH);
+  ctx.strokeStyle='rgba(255,255,255,.05)';ctx.lineWidth=1;ctx.strokeRect(cmX,cmY,cmW,cmH);
+  for(let i=0;i<4;i++){
+    const dy=cmY+i*cmH*.25;
+    ctx.strokeStyle='rgba(255,255,255,.05)';ctx.lineWidth=.8;
+    ctx.beginPath();ctx.moveTo(cmX,dy+cmH*.25);ctx.lineTo(cmX+cmW,dy+cmH*.25);ctx.stroke();
+    ctx.fillStyle='#888';ctx.fillRect(cmX+cmW*.38,dy+cmH*.12,cmW*.24,H*.016);
+  }
+  // planta encima cómoda
+  ctx.fillStyle='#2d4a1e';ctx.fillRect(cmX+cmW*.3,cmY-H*.06,cmW*.08,H*.06);
+  ctx.fillStyle='#3a6028';ctx.beginPath();ctx.arc(cmX+cmW*.34,cmY-H*.065,cmW*.22,0,Math.PI*2);ctx.fill();
+
+  label(ctx,'Cuarto',W*.06,H*.93,W);
+}
+
+/* ──────────────────────────────────────
+   ZONA DE LAVADO — lavadora, pileta, estantes
+────────────────────────────────────── */
+function drawLavado(ctx,W,H,floorCol,wallCol,floorImg,wallImg,fp,wp){
+  ctx.fillStyle='#0f0f0f';ctx.fillRect(0,0,W,H);
+  const ceilY=H*.04, floorY=H*.97, leftX=W*.05, rightX=W*.95;
+
+  drawTiledSurface(ctx,[[W*.2,H*.08],[W*.8,H*.08],[W*.8,H*.7],[W*.2,H*.7]],wallCol,wallImg,'wall',W,H);
+  drawTiledSurface(ctx,[[leftX,ceilY],[W*.2,H*.08],[W*.2,H*.7],[leftX,floorY]],shadeColor(wallCol,-.2),wallImg,'wall',W,H);
+  drawTiledSurface(ctx,[[W*.8,H*.08],[rightX,ceilY],[rightX,floorY],[W*.8,H*.7]],shadeColor(wallCol,.06),wallImg,'wall',W,H);
+  drawTiledSurface(ctx,[[leftX,floorY],[W*.2,H*.7],[W*.8,H*.7],[rightX,floorY]],floorCol,floorImg,'floor',W,H);
+  ctx.fillStyle='#1a1a1a';ctx.beginPath();ctx.moveTo(leftX,ceilY);ctx.lineTo(rightX,ceilY);ctx.lineTo(W*.8,H*.08);ctx.lineTo(W*.2,H*.08);ctx.closePath();ctx.fill();
+
+  // ── LUZ TUBO FLUORESCENTE
+  const flG=ctx.createLinearGradient(W*.3,H*.05,W*.7,H*.05);
+  flG.addColorStop(0,'rgba(220,240,255,0)');flG.addColorStop(.5,'rgba(220,240,255,.6)');flG.addColorStop(1,'rgba(220,240,255,0)');
+  ctx.fillStyle=flG;ctx.fillRect(W*.3,H*.04,W*.4,H*.012);
+  ctx.fillStyle='rgba(220,240,255,.9)';ctx.fillRect(W*.32,H*.04,W*.36,H*.006);
+
+  // ── LAVADORA
+  const wX=W*.22, wY=H*.38, wW=W*.22, wH=H*.32;
+  ctx.fillStyle='#e8e8e8';ctx.beginPath();ctx.roundRect(wX,wY,wW,wH,4);ctx.fill();
+  ctx.strokeStyle='rgba(0,0,0,.12)';ctx.lineWidth=1;ctx.strokeRect(wX,wY,wW,wH);
+  // panel superior lavadora
+  ctx.fillStyle='#d0d0d0';ctx.fillRect(wX,wY,wW,wH*.2);
+  // botones
+  [[wX+wW*.15,wY+wH*.1],[wX+wW*.3,wY+wH*.1]].forEach(([bx,by])=>{
+    ctx.fillStyle='#3a8ac4';ctx.beginPath();ctx.arc(bx,by,W*.012,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='rgba(255,255,255,.3)';ctx.beginPath();ctx.arc(bx-W*.003,by-W*.003,W*.006,0,Math.PI*2);ctx.fill();
+  });
+  // pantalla digital
+  ctx.fillStyle='#1a2a3a';ctx.fillRect(wX+wW*.45,wY+wH*.05,wW*.45,wH*.12);
+  ctx.fillStyle='rgba(100,200,255,.6)';ctx.font=`bold ${W*.012}px monospace`;ctx.fillText('35°',wX+wW*.5,wY+wH*.135);
+  // tambor circular
+  const drumG=ctx.createRadialGradient(wX+wW*.5,wY+wH*.57,0,wX+wW*.5,wY+wH*.57,wW*.36);
+  drumG.addColorStop(0,'rgba(150,180,210,.15)');drumG.addColorStop(1,'rgba(80,100,120,.4)');
+  ctx.fillStyle=drumG;ctx.beginPath();ctx.arc(wX+wW*.5,wY+wH*.57,wW*.36,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,.2)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(wX+wW*.5,wY+wH*.57,wW*.36,0,Math.PI*2);ctx.stroke();
+  ctx.strokeStyle='rgba(255,255,255,.12)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(wX+wW*.5,wY+wH*.57,wW*.28,0,Math.PI*2);ctx.stroke();
+  // agujeros tambor
+  for(let i=0;i<8;i++){
+    const a=i*Math.PI/4;
+    const dx=wX+wW*.5+wW*.2*Math.cos(a), dy=wY+wH*.57+wW*.2*Math.sin(a);
+    ctx.fillStyle='rgba(60,80,100,.5)';ctx.beginPath();ctx.arc(dx,dy,W*.008,0,Math.PI*2);ctx.fill();
+  }
+
+  // ── PILETA / LAVAPLATOS UTILITARIO
+  const pX=W*.5, pY=H*.38, pW=W*.2, pH=H*.28;
+  ctx.fillStyle='#d5d0ca';ctx.beginPath();ctx.roundRect(pX,pY,pW,pH,3);ctx.fill();
+  ctx.strokeStyle='rgba(0,0,0,.15)';ctx.lineWidth=1;ctx.strokeRect(pX,pY,pW,pH);
+  // interior pileta
+  ctx.fillStyle='#c0bbb5';ctx.beginPath();ctx.roundRect(pX+pW*.06,pY+pH*.12,pW*.88,pH*.74,2);ctx.fill();
+  ctx.strokeStyle='rgba(0,0,0,.1)';ctx.lineWidth=.8;ctx.strokeRect(pX+pW*.06,pY+pH*.12,pW*.88,pH*.74);
+  // desagüe
+  ctx.fillStyle='#888';ctx.beginPath();ctx.arc(pX+pW*.5,pY+pH*.78,W*.012,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle='rgba(0,0,0,.2)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(pX+pW*.5,pY+pH*.78,W*.018,0,Math.PI*2);ctx.stroke();
+  // grifo pileta
+  ctx.fillStyle='#aaa';ctx.fillRect(pX+pW*.42,pY-H*.065,pW*.16,H*.065);
+  ctx.beginPath();ctx.arc(pX+pW*.5,pY-H*.065,pW*.09,Math.PI,0);ctx.fillStyle='#999';ctx.fill();
+
+  // ── ESTANTES (pared derecha)
+  const esX=W*.73, esY=H*.12, esW=W*.18;
+  [0,1,2].forEach(i=>{
+    const ey=esY+i*H*.17;
+    ctx.fillStyle='#2e2418';ctx.fillRect(esX,ey,esW,H*.028);
+    ctx.strokeStyle='rgba(255,255,255,.06)';ctx.lineWidth=.8;ctx.strokeRect(esX,ey,esW,H*.028);
+    // soportes
+    ctx.fillStyle='#3a3028';ctx.fillRect(esX+esW*.05,ey,W*.01,H*.12);
+    ctx.fillRect(esX+esW*.85,ey,W*.01,H*.12);
+    // objetos en estante
+    if(i===0){
+      // detergentes
+      [[W*.75,H*.06,'#2980b9'],[W*.795,H*.08,'#c0392b'],[W*.84,H*.05,'#27ae60']].forEach(([ox,oh,oc])=>{
+        ctx.fillStyle=oc;ctx.beginPath();ctx.roundRect(ox,ey-oh,W*.035,oh,2);ctx.fill();
+      });
+    } else if(i===1){
+      // toallas enrolladas
+      ['#e8d5b0','#b0c8e0','#d0b8c0'].forEach((c,j)=>{
+        ctx.fillStyle=c;ctx.beginPath();ctx.arc(esX+esW*.18+j*esW*.28,ey-H*.04,W*.028,0,Math.PI*2);ctx.fill();
+      });
+    }
+  });
+
+  label(ctx,'Zona de lavado',W*.06,H*.93,W);
+}
+
+
+
+// Room selector
+document.querySelectorAll('.room-btn').forEach(b=>{
+  b.onclick=function(){
+    document.querySelectorAll('.room-btn').forEach(x=>x.classList.remove('active'));
+    this.classList.add('active');
+    currentRoom=this.dataset.room;
+    renderRoom();
+  }
+});
+
+/* ══════════════════════════════════════
+   SEDES
+══════════════════════════════════════ */
+function buildSedes(){
+  const grid=document.getElementById('sedesGrid');
+  grid.innerHTML='';
+  sedes.forEach(s=>{
+    const card=document.createElement('div');
+    card.className='sede-card';
+    card.innerHTML=`
+      <div class="sede-name">${s.name}</div>
+      <div class="sede-subtitle">${s.subtitle}</div>
+      <div class="sede-info">
+        <div class="sede-row"><span class="sede-icon">📍</span><span class="sede-text"><strong>${s.address}</strong></span></div>
+        <div class="sede-row"><span class="sede-icon">🕐</span><span class="sede-text">${s.schedule}</span></div>
+        <div class="sede-row"><span class="sede-icon">📞</span><span class="sede-text">${s.phone}</span></div>
+        <div class="sede-row"><span class="sede-icon">✉</span><span class="sede-text">${s.email}</span></div>
+      </div>
+      <div class="sede-actions">
+        <a href="https://wa.me/${s.whatsapp}" target="_blank" class="btn-sede wsp">WhatsApp</a>
+        <a href="tel:${s.phone}" class="btn-sede">Llamar</a>
+        <a href="${s.maps}" target="_blank" class="btn-sede">Ver en mapa</a>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+/* ══════════════════════════════════════
+   ADMIN
+══════════════════════════════════════ */
+function toggleAdmin(){
+  const panel=document.getElementById('admin-panel');
+  const isHidden=panel.style.display==='none'||panel.style.display==='';
+  panel.style.display=isHidden?'block':'none';
+  if(isHidden){panel.scrollIntoView({behavior:'smooth',block:'start'})}
+}
+
+function adminLogin(){
+  const u=document.getElementById('adminUser').value;
+  const p=document.getElementById('adminPass').value;
+  const alert=document.getElementById('loginAlert');
+  if(u==='admin'&&p==='domus2025'){
+    adminLoggedIn=true;
+    document.getElementById('admin-login-section').style.display='none';
+    document.getElementById('admin-main-section').style.display='block';
+    buildAdminTable();
+    buildAdminSedes();
+  } else {
+    alert.innerHTML='<div class="alert alert-error">Usuario o contraseña incorrectos.</div>';
+  }
+}
+function adminLogout(){
+  adminLoggedIn=false;
+  document.getElementById('admin-login-section').style.display='block';
+  document.getElementById('admin-main-section').style.display='none';
+  document.getElementById('admin-panel').style.display='none';
+  document.getElementById('adminUser').value='';
+  document.getElementById('adminPass').value='';
+}
+
+document.querySelectorAll('.admin-tab').forEach(tab=>{
+  tab.onclick=function(){
+    document.querySelectorAll('.admin-tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.admin-content').forEach(c=>c.classList.remove('active'));
+    this.classList.add('active');
+    document.getElementById('tab-'+this.dataset.tab).classList.add('active');
+  }
+});
+
+function buildAdminTable(){
+  const wrap=document.getElementById('adminTableWrap');
+  let html=`<div style="overflow-x:auto"><table class="admin-table">
+    <thead><tr>
+      <th>Nombre</th><th>Ref</th><th>Tipo</th><th>Medida</th>
+      <th>Precio m²</th><th>Precio cja</th><th>Descuento</th><th>Disp.</th><th>Acciones</th>
+    </tr></thead><tbody>`;
+  products.forEach(p=>{
+    html+=`<tr>
+      <td>${p.name}</td>
+      <td style="color:var(--muted);font-size:.68rem">${p.ref}</td>
+      <td><span class="${p.type==='piso'?'tag-piso':'tag-pared'}">${p.type}</span></td>
+      <td style="color:var(--muted)">${p.size}</td>
+      <td><input type="number" class="form-input" style="width:100px;padding:.3rem .5rem;font-size:.72rem" value="${p.priceM2||''}" onchange="updateProduct(${p.id},'priceM2',+this.value)"/></td>
+      <td><input type="number" class="form-input" style="width:110px;padding:.3rem .5rem;font-size:.72rem" value="${p.priceCja||''}" onchange="updateProduct(${p.id},'priceCja',+this.value)"/></td>
+      <td><input type="number" class="form-input" style="width:70px;padding:.3rem .5rem;font-size:.72rem" value="${p.discount||''}" step="0.1" onchange="updateProduct(${p.id},'discount',+this.value)"/></td>
+      <td><input type="text" class="form-input" style="width:90px;padding:.3rem .5rem;font-size:.72rem" value="${p.avail}" onchange="updateProduct(${p.id},'avail',this.value)"/></td>
+      <td style="white-space:nowrap">
+        <button class="btn-sm" onclick="saveProduct(${p.id})">Guardar</button>
+        <button class="btn-sm del" onclick="deleteProduct(${p.id})" style="margin-left:.3rem">Eliminar</button>
+      </td>
+    </tr>`;
+  });
+  html+='</tbody></table></div>';
+  wrap.innerHTML=html;
+}
+
+function buildAdminSedes(){
+  const wrap=document.getElementById('adminSedesWrap');
+  let html='';
+  sedes.forEach(s=>{
+    html+=`<div style="background:var(--bg);border:1px solid var(--border);padding:1.5rem;margin-bottom:1rem">
+      <h4 style="font-family:var(--font-d);font-size:1.1rem;color:var(--gold);margin-bottom:1rem">${s.name}</h4>
+      <div class="form-row">
+        <div class="form-group"><label>Nombre</label><input type="text" class="form-input" value="${s.name}" onchange="updateSede(${s.id},'name',this.value)"/></div>
+        <div class="form-group"><label>Subtítulo</label><input type="text" class="form-input" value="${s.subtitle}" onchange="updateSede(${s.id},'subtitle',this.value)"/></div>
+      </div>
+      <div class="form-group"><label>Dirección</label><input type="text" class="form-input" value="${s.address}" onchange="updateSede(${s.id},'address',this.value)"/></div>
+      <div class="form-row">
+        <div class="form-group"><label>Horario</label><input type="text" class="form-input" value="${s.schedule}" onchange="updateSede(${s.id},'schedule',this.value)"/></div>
+        <div class="form-group"><label>Teléfono</label><input type="text" class="form-input" value="${s.phone}" onchange="updateSede(${s.id},'phone',this.value)"/></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>WhatsApp (solo números)</label><input type="text" class="form-input" value="${s.whatsapp}" onchange="updateSede(${s.id},'whatsapp',this.value)"/></div>
+        <div class="form-group"><label>Email</label><input type="text" class="form-input" value="${s.email}" onchange="updateSede(${s.id},'email',this.value)"/></div>
+      </div>
+      <div class="form-group"><label>Link Google Maps</label><input type="text" class="form-input" value="${s.maps}" onchange="updateSede(${s.id},'maps',this.value)"/></div>
+      <button class="btn-save" onclick="saveSede(${s.id})">Guardar sede</button>
+    </div>`;
+  });
+  wrap.innerHTML=html;
+}
+
+function updateProduct(id,field,val){products.find(p=>p.id===id)[field]=val}
+function saveProduct(id){buildCarousel();buildPickers();renderRoom();showToast('Producto actualizado ✓')}
+function deleteProduct(id){
+  if(!confirm('¿Eliminar este producto?'))return;
+  products=products.filter(p=>p.id!==id);
+  buildCarousel();buildPickers();renderRoom();buildAdminTable();
+  showToast('Producto eliminado');
+}
+
+function updateSede(id,field,val){sedes.find(s=>s.id===id)[field]=val}
+function saveSede(id){buildSedes();showToast('Sede actualizada ✓')}
+
+function addProduct(){
+  const name=document.getElementById('np-name').value.trim();
+  const ref=document.getElementById('np-ref').value.trim();
+  const code=document.getElementById('np-code').value.trim();
+  const type=document.getElementById('np-type').value;
+  const size=document.getElementById('np-size').value.trim();
+  const avail=document.getElementById('np-avail').value.trim();
+  const priceM2=+document.getElementById('np-price-m2').value||null;
+  const priceCja=+document.getElementById('np-price-cja').value||null;
+  const priceBefore=+document.getElementById('np-price-before').value||null;
+  const discount=+document.getElementById('np-discount').value||null;
+  const color=document.getElementById('np-color').value;
+  const photoFile=document.getElementById('np-photo').files[0];
+  const alert=document.getElementById('addAlert');
+  if(!name||!priceCja){
+    alert.innerHTML='<div class="alert alert-error">Nombre y precio de caja son obligatorios.</div>';return;
+  }
+  const doAdd=(photoDataUrl)=>{
+    const img=photoDataUrl?new Image():null;
+    if(img)img.src=photoDataUrl;
+    products.push({id:nextId++,name,ref,code,type,size,avail,priceM2,priceCja,priceBefore,discount,color,photoUrl:photoDataUrl||null,photo:img});
+    alert.innerHTML='<div class="alert alert-success">Producto agregado correctamente ✓</div>';
+    buildCarousel();buildPickers();renderRoom();buildAdminTable();
+    ['np-name','np-ref','np-code','np-size','np-avail','np-price-m2','np-price-cja','np-price-before','np-discount'].forEach(id=>document.getElementById(id).value='');
+    document.getElementById('np-photo').value='';
+    document.getElementById('np-photo-preview').style.display='none';
+    setTimeout(()=>alert.innerHTML='',3000);
+  };
+  if(photoFile){
+    const reader=new FileReader();
+    reader.onload=e=>doAdd(e.target.result);
+    reader.readAsDataURL(photoFile);
+  } else {
+    doAdd(null);
+  }
+}
+
+// Photo preview en admin
+document.getElementById('np-photo').addEventListener('change',function(){
+  const file=this.files[0];
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    document.getElementById('np-photo-img').src=e.target.result;
+    document.getElementById('np-photo-preview').style.display='block';
+  };
+  reader.readAsDataURL(file);
+});
+
+/* ══════════════════════════════════════
+   INIT
+══════════════════════════════════════ */
+window.addEventListener('load',()=>{
+  buildCarousel();
+  buildPickers();
+  buildSedes();
+  setTimeout(()=>{renderRoom();updateSelectedInfo();},100);
+});
+window.addEventListener('resize',()=>{renderRoom()});
+</script>
+</body>
+</html>
